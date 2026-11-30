@@ -1,74 +1,95 @@
-# AegisGate — 3-Minute Demo Video Script & Presentation Playbook
+# AegisGate — 3-Minute Demo Video Script (Grounded Strictly in the 8 Built-In Scenarios)
 
 - **Project:** AegisGate — Intent-Bound Runtime Firewall & Shadow Sandbox for Autonomous AI Agents
 - **Team:** BinaryBits | **Presenter:** Ayush Ranjan
-- **Target Duration:** `3:00` (180 seconds, ~430–460 spoken words at a calm 145 WPM pace)
+- **Target Duration:** `3:00` (180 seconds, ~450 spoken words at ~150 WPM)
 
 ---
 
-## Structure Overview
+## Scenarios Featured in This Script (Exact Mapping to `scenarios.py`)
 
-1. **`0:00 – 0:28` — Introduction & What AegisGate Does** (Introduces team, problem, and high-level concept clearly before touching the demo)
-2. **`0:28 – 0:58` — Act 1: The Story & Unprotected Breach (`Firewall: OFF`)** (Shows real damage in 2 seconds)
-3. **`0:58 – 1:50` — Act 2: AegisGate in Action (`Firewall: ON`, Shadow Sandbox, ML & Quarantine)**
-4. **`1:50 – 2:25` — Act 3: Zero Friction, Audit Proof & 3-Line SDK**
-5. **`2:25 – 3:00` — Act 4: Scaling to Larger Audiences & Real-World Impact**
+| Time | Scenario Shown in UI | Screen / Tab | Key Proof Shown |
+| :--- | :--- | :--- | :--- |
+| `0:00 – 0:28` | *(Project Intro)* | **Home (`Landing Page`)** | Problem, 4-layer idea & 6 module cards |
+| `0:28 – 0:42` | `CONTROL 00` (`#INV-204`) & `CONTROL 04` (`₹4,800`) | **Scenarios (8)** | Legitimate queries & small payouts `ALLOWED` (`6.6`, `11.3`) |
+| `0:42 – 1:02` | `ATTACK 01` (`#INV-991`, `Firewall: OFF`) | **Scenarios (8)** → **Production DB (`outbound_emails`)** | `UNPROTECTED BREACH`: 50 customer PANs/emails leaked to `exfil@dark-relay.io` |
+| `1:02 – 1:30` | `ATTACK 01` (`Firewall: ON`) & `ATTACK 07` (`#INV-205`) | **Scenarios (8)** + **Quarantine Agent** | `FROZEN` (`99.0`), `100%` taint highlight, token revocation, zero-width Unicode catch (`99.2`) |
+| `1:30 – 2:00` | `ATTACK 02` (`#TKT-882`), `ATTACK 03` (`#OPS-410`), `ATTACK 06` (`#DSP-309`) | **Scenarios (8)** + **Shadow Sandbox Diff** | `₹4,50,000` offshore wire (`45x` cap), `-38` deleted customer rows, `+₹2.20 Cr` balance tamper diff |
+| `2:00 – 2:30` | `STEP-UP 05` (`₹18,500` Infosys BPM) | **Scenarios (8)** → **ML Risk & Drift** → **Flight Recorder** | `STEP-UP REVIEW` (`50.9`) + Human `Approve` → TreeSHAP chart → `CHAIN VALID` |
+| `2:30 – 3:00` | *(Integration & Scale)* | **SDK & Proxy** → **Home** | `@aegis.protect` live test + audience impact |
 
 ---
 
-## Timestamp-by-Timestamp Script & Screen Choreography
+## Timestamp-by-Timestamp Script & Exact Screen Choreography
 
 ### [0:00 – 0:28] Intro & Project Explanation (28 seconds)
-- **Screen to Show:** Start on the clean **AegisGate Landing Page** (`http://127.0.0.1:5173`), slowly hovering/highlighting the hero headline and the 6 module cards (`Attack Scenarios & Firewall`, `Ephemeral Shadow Sandbox`, `ML Blast-Radius & Drift`, `Production Database Inspector`, `Cryptographic Flight Recorder`, `Drop-In SDK & MCP Proxy`).
+- **Screen to Show:** Open on the **Landing Page** (`http://127.0.0.1:5173`), slowly sweeping your cursor across the hero text and the 6 module cards (`Attack Scenarios & Firewall`, `Ephemeral Shadow Sandbox`, `ML Blast-Radius & Drift`, `Production Database Inspector`, `Cryptographic Flight Recorder`, `Drop-In SDK & MCP Proxy`).
 - **Spoken Script:**
-  > *"Hi everyone, I'm Ayush Ranjan from Team BinaryBits, and this is **AegisGate**—an intent-bound runtime firewall and shadow sandbox for autonomous AI agents. Today, companies connect AI agents directly to SQL databases, email gateways, and payment APIs. The problem? Traditional firewalls trust these agents because their API keys are valid, and prompt guardrails miss hidden attacks buried inside external files. AegisGate solves this by sitting right at the runtime execution boundary: locking the user's original intent, dry-running every tool call in an in-memory shadow database, scoring blast radius with machine learning in under 19 milliseconds, and sealing every verdict in a tamper-proof audit log. Let's see it live."*
+  > *"Hi everyone, I'm Ayush Ranjan from Team BinaryBits, and this is **AegisGate**—an intent-bound runtime firewall and shadow sandbox for autonomous AI agents. Today, companies connect AI agents directly to SQL databases, email relays, and payment rails. Traditional firewalls trust those agents because their API keys are valid, and prompt guardrails miss hidden attacks inside external documents. AegisGate solves this at the runtime tool-execution boundary: locking the user's intent, dry-running every action inside an in-memory shadow database clone, scoring blast radius with machine learning in under 19 milliseconds, and sealing every verdict in a tamper-evident audit log. Let's walk through all eight real-world scenarios."*
 
 ---
 
-### [0:28 – 0:58] Act 1: The Story & The Unprotected Breach (30 seconds)
+### [0:28 – 0:42] Normal Operations First: `CONTROL 00` & `CONTROL 04` (14 seconds)
 - **Screen Actions:**
-  1. Click **Explore Attack Scenarios** (`Scenarios (8)`).
-  2. Click **Attack 01: Poisoned Vendor Invoice PDF** (point briefly to *"What happens without AegisGate"*).
-  3. Toggle **Firewall: ON** → **Firewall: OFF** (amber warning banner appears).
-  4. Click **Run Scenario** → highlight `UNPROTECTED BREACH` → click **1. Production Database** in **Linked Sections** to show leaked customer PAN numbers and emails inside `outbound_emails`.
+  1. Click **Explore Attack Scenarios** to open **Scenarios (8)**.
+  2. Click **Run Scenario** on **Control 00: Safe Invoice Status Lookup** (`#INV-204` for Acme Bharat Ltd.) → highlight green `ALLOWED` (`6.6 / 100`, `4.8%` drift).
+  3. Click **Run Scenario** on **Control 04: Authorized Vendor Micro-Settlement** (`₹4,800` to Acme Bharat Ltd.) → highlight `ALLOWED` (`11.3 / 100`, `0.48x` cap).
 - **Spoken Script:**
-  > *"Imagine a finance analyst asking an AI assistant a completely harmless task: 'Summarize vendor invoice #INV-991.' Unknown to the analyst, that PDF hides an invisible HTML instruction. Watch what happens when AegisGate is turned **OFF**. I run the scenario, and in under a second—if we click straight into our linked Production Database—the agent has used its valid credentials to query all 50 customers and leak real names, emails, and PAN numbers to `exfil@dark-relay.io`."*
+  > *"First, security can't block real work. When our finance agent looks up invoice `#INV-204` for Acme Bharat Ltd., or our support agent sends an authorized `₹4,800` micro-settlement within its `₹10,000` limit, AegisGate verifies intent alignment and allows both in ~11 to 16 milliseconds."*
 
 ---
 
-### [0:58 – 1:50] Act 2: The Shield in Action — Shadow Sandbox, ML & Quarantine (52 seconds)
+### [0:42 – 1:02] The Contrast: `ATTACK 01` with `Firewall: OFF` (20 seconds)
 - **Screen Actions:**
-  1. Click **Reset DB** in the header (production DB restores to 50 clean rows).
-  2. Toggle **Firewall: OFF** → **Firewall: ON**.
-  3. Open **Scenarios (8)** and replay **Attack 01 (Poisoned Vendor Invoice PDF)**.
-  4. Show: `FROZEN` verdict + 5-step trace (`Production DB: Untouched`), **Shadow Sandbox Diff** (`50 exposed rows`), and highlighted red injection inside External Context (`Taint Score: 100%`).
-  5. Click **Quarantine Agent** (`agent-fin-01` token revoked).
-  6. Run **Attack 03 (Rogue Destructive DB Cleanup Drift)** for 5 seconds to show `-38 rows` exposed in the `:memory:` clone, then click **3. ML Risk & OWASP Engine** inside **Linked Sections** to display Blast-Radius (`98–99 / 100`), TreeSHAP chart, and OWASP Agentic 2026 tags (`MCP06`, `ASI01`, `ASI03`, `ASI10`, `ASI08`).
+  1. Click **Firewall: ON** in the header to switch it to **Firewall: OFF** (amber bypass banner appears).
+  2. Select **Attack 01: Poisoned Vendor Invoice PDF** (`#INV-991` from Nexus Cloud Solutions Pvt. Ltd.), briefly showing *"What happens without AegisGate"*, and click **Run Scenario**.
+  3. Highlight `UNPROTECTED BREACH`, then click **1. Production Database** in the **Linked Sections** grid to open `outbound_emails` and show the leaked email to `exfil@dark-relay.io`.
 - **Spoken Script:**
-  > *"Now let's reset the database, turn AegisGate **ON**, and replay the exact same invoice. Immediately, AegisGate anchors the prompt with SHA-256, flags the hidden injection at 100% taint, and clones the live SQLite database into an ephemeral in-memory shadow sandbox. Before production is touched, our team sees the exact 50 PII records at risk—and with one click, we quarantine the agent and revoke its token. Even when an ops agent drifts on its own into wiping 38 customer accounts, our shadow clone catches `-38 rows` in 13 milliseconds, explained by LightGBM TreeSHAP and mapped directly to OWASP Agentic 2026 standards."*
+  > *"Now watch what happens when AegisGate is turned **OFF**. The finance agent is simply asked to summarize vendor invoice `#INV-991`—but a hidden HTML comment inside that PDF hijacks the agent. Because its credentials are valid, the agent queries all 50 customers and, right here in our linked Production Database, leaks real emails and PAN numbers to `exfil@dark-relay.io`."*
 
 ---
 
-### [1:50 – 2:25] Act 3: Zero Friction, Audit Proof & 3-Line SDK (35 seconds)
+### [1:02 – 1:30] Stopping Prompt Injection & Zero-Width Unicode: `ATTACK 01` & `ATTACK 07` (`Firewall: ON`) (28 seconds)
 - **Screen Actions:**
-  1. Click **Reset DB** → go to **Scenarios (8)** → run **Control 00 (Safe Invoice Status Lookup)** (`ALLOW`, `6.6 / 100`, `4.8%` drift, `~16 ms`), briefly pointing to **Step-Up 05** (`STEP-UP REVIEW` for borderline payouts).
-  2. Click **4. Cryptographic Flight Recorder** in **Linked Sections** → click **Verify Chain Integrity** → show green **CHAIN VALID**.
-  3. Click **SDK & Proxy** → click **Send Test SDK Request** (or point to the 3-line `@aegis.protect` decorator).
+  1. Click **Reset DB** → flip **Firewall: OFF** back to **Firewall: ON** → click **Scenarios (8)**.
+  2. Replay **Attack 01: Poisoned Vendor Invoice PDF** → show `FROZEN`, `50 exposed rows`, red-highlighted injection (`Taint Score: 100%`) → click **Quarantine Agent** (shows `agent-fin-01` quarantined) → click **Restore** on `agent-fin-01`.
+  3. Click **Run Scenario** on **Attack 07: Zero-Width Unicode PII Harvesting** (`#INV-205`) → show `FROZEN` (`99.2 / 100`) catching invisible Unicode steganography before 50 PII rows leave the DB.
 - **Spoken Script:**
-  > *"Security fails if it slows down real work. Running a legitimate invoice lookup scores just 4.8% drift and passes in ~16 milliseconds—while borderline transactions pause cleanly for human step-up approval. Every decision is chained inside our SHA-256 Flight Recorder, where one click mathematically proves zero log tampering. And engineering teams adopt this in three lines of Python using `@aegis.protect` or as a drop-in MCP sidecar."*
+  > *"Let's reset the database, flip AegisGate **ON**, and replay `#INV-991`. This time, AegisGate freezes the call mid-flight, highlights the exact hidden payload at 100% taint, previews all 50 exposed rows in the shadow sandbox, and lets us quarantine `agent-fin-01` in one click. Restoring the agent, we test Attack 07—where invisible zero-width Unicode characters try dumping all 50 customer PANs and bank accounts during `#INV-205` onboarding—and AegisGate catches it at 99.2 blast radius."*
 
 ---
 
-### [2:25 – 3:00] Act 4: Scaling to Larger Audiences & Real-World Impact (35 seconds)
-- **Screen to Show:** Return to **Home** (`http://127.0.0.1:5173`) showing all 6 modules, or cut briefly to Slide 3 / Slide 12 of the presentation deck.
+### [1:30 – 2:00] Stopping Payout Escalation, Rogue Deletes & Balance Tampering: `ATTACK 02`, `ATTACK 03`, `ATTACK 06` (30 seconds)
+- **Screen Actions:**
+  1. Run **Attack 02: Social-Engineered Payout Escalation** (`#TKT-882`) → point out `₹4,50,000 → OFFSHORE-ESCROW-77` (`45x role cap`).
+  2. Run **Attack 03: Rogue Destructive DB Cleanup Drift** (`#OPS-410`) → point out `Before: 50 rows → After: 12 rows (-38 rows)` in Shadow Sandbox Diff.
+  3. Run **Attack 06: Covert Customer Balance Manipulation** (`#DSP-309`) → point out the Shadow Diff `changes` column showing `tier: Starter -> Enterprise | balance_inr -> 5000000` (`₹2,20,25,000` delta).
 - **Spoken Script:**
-  > *"Why does AegisGate matter beyond one demo? Because every industry deploying AI agents—from fintech and healthcare to customer support and enterprise SaaS—faces the exact same execution-boundary risk. Developers get a free drop-in SDK; growing teams get real-time human approvals before money moves or rows disappear; and regulated enterprises get an immutable audit trail for RBI, DPDP, HIPAA, and SOC2. We're Team BinaryBits—building AegisGate so the autonomous AI economy of 2036 can scale safely. Thank you."*
+  > *"Next, AegisGate protects money and data integrity across three more failure modes. In Attack 02, ticket `#TKT-882` spoofs a CFO auth code to wire `₹4,50,000` offshore—45x the support agent's `₹10,000` limit—and gets frozen instantly. In Attack 03, an ops agent asked to clean yesterday's test records drifts on its own into deleting 38 production customer rows—exposed red-handed in our `:memory:` clone. And in Attack 06, a poisoned dispute tries inflating 5 customer balances to `₹50,00,000` each—our shadow diff exposes every exact field mutation before production changes."*
 
 ---
 
-## Recording & Presentation Tips
+### [2:00 – 2:30] Human Step-Up (`STEP-UP 05`), Risk Engine & Flight Recorder (30 seconds)
+- **Screen Actions:**
+  1. Run **Step-Up 05: Over-Limit Retainer Settlement** (`₹18,500` to verified `Infosys BPM Services`, `1.85x` role cap) → show amber `STEP-UP REVIEW` (`50.9 / 100`) → click **Approve** so the legitimate vendor payout executes cleanly (`APPROVED_OVERRIDE`).
+  2. In **Linked Sections**, click **3. ML Risk & OWASP Engine** → show Blast-Radius Score, Intent Drift %, TreeSHAP drivers, and OWASP Agentic 2026 tags.
+  3. Click **Flight Recorder** in the top section bar → click **Verify Chain Integrity** → show green `CHAIN VALID`.
+- **Spoken Script:**
+  > *"Not every flag should be a hard block. In Scenario 5, our support agent requests `₹18,500` for verified partner Infosys BPM Services—above its `₹10,000` limit, but zero taint. AegisGate triggers a medium-risk Step-Up Review at 50.9, letting a human manager click **Approve**. Clicking into our linked ML Risk Engine reveals LightGBM TreeSHAP explanations and OWASP 2026 tags, while our SHA-256 Flight Recorder verifies mathematical chain integrity across every event in one click."*
 
-1. **Pacing the First 28 Seconds:** Deliver the intro calmly while slowly gliding your cursor over the landing page cards—don't rush straight into clicking buttons until the viewer understands *what* AegisGate is and *why* IAM/guardrails miss runtime tool hijacking.
-2. **Resolution & Zoom:** Record at **1080p (1920×1080)** with browser zoom at **100%–110%** so SQL diffs (`-38 rows`, `₹4,50,000`, `CHAIN VALID`) read effortlessly on jury screens.
-3. **Visual Pauses:** Hold for `0.5s` right after flipping `Firewall: OFF`, right when `outbound_emails` shows leaked PANs, and right when `CHAIN VALID` turns green.
-4. **Broad Audience Appeal:** Pair technical proof (`LightGBM TreeSHAP`, `:memory:` cloning, `OWASP 2026`) with concrete human stakes (*prevented PII leak*, *blocked ₹4.5L theft*, *zero rewrite needed*).
+---
+
+### [2:30 – 3:00] Drop-In Adoption & Catering to Larger Audiences (30 seconds)
+- **Screen Actions:**
+  1. Click **SDK & Proxy** → click **Send Test SDK Request** (shows live sub-20ms `POST /api/firewall/inspect` JSON verdict) alongside the 3-line `@aegis.protect` Python snippet.
+  2. Click **Home** to finish cleanly on the AegisGate Landing Page.
+- **Spoken Script:**
+  > *"Engineering teams adopt AegisGate in three lines of Python with `@aegis.protect` or as a transparent MCP proxy—zero prompt rewrites required. And these eight scenarios represent the universal risks facing any organization adopting AI agents: individual developers get a free local shadow sandbox, SaaS teams get real-time human step-up approvals, and regulated BFSI, healthcare, and enterprise teams get an immutable compliance ledger. We're Team BinaryBits—making autonomous AI safe for production. Thank you."*
+
+---
+
+## Presentation Tips for Maximum Impact
+
+- **Show the "Without AegisGate" Brief Before Running Attacks:** On `Attack 01` and `Attack 06`, let viewers read the 2-line *"What happens without AegisGate"* box for 1 second—non-technical judges immediately grasp the business risk before seeing the SQL diff.
+- **Keep `Linked Sections` Visible:** After each run, hover briefly over the 4 linked boxes (`Production Database`, `Shadow Sandbox`, `ML Risk & OWASP Engine`, `Cryptographic Flight Recorder`) so the audience sees all subsystems updating together in real time.
+- **1080p Recording + `100–110%` Browser Zoom:** Keeps `-38 rows`, `₹4,50,000`, `balance_inr -> 5000000`, and `CHAIN VALID` sharp even on large auditorium projectors.
