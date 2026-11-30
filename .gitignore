@@ -1,0 +1,22 @@
+# Python environments & caches
+backend/.venv/
+tools/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated runtime data (auto-created on startup)
+backend/data/
+
+# Node / Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Environment secrets
+.env
+*.env.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

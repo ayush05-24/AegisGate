@@ -1,0 +1,17 @@
+services:
+  aegisgate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - aegisgate_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  aegisgate_data:
